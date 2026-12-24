@@ -12,6 +12,10 @@ Read [the habitat evidence screen](AVIAN-HABITAT.md) before selecting biological
 
 For the empty-box follow-up, compare two inlet layouts at matched measured fresh-air flow, heat input and ambient conditions. Record simultaneous local air speed and temperature at an exposed and a sheltered perch position. Compare local differences with the box mean and instrument uncertainty. Keep this spatial check separate from calibration of the lumped model.
 
+## Product decision
+
+Read the [market comparison](MARKET.md) before proposing a build. Evaluate existing products, room control and passive layout changes against the same use case. Recommend reuse or stopping when those options meet the need. Keep exploratory physics independent of a commercial go-ahead.
+
 ## What R01 contains
 
 The six files in [HF-R01](HF-R01/) are the extracted contents of hf_round01 in HabitatFlux_HF_R01.zip. Original ZIP SHA-256 is `594eee9d08bfc79917766f2fe63dce10b1e3c3f16af69b86ef2bce5789dadf91`. [Source notes](HF-R01/README.txt) cite ASHRAE and Ferrotec. The [script](HF-R01/hf_l0.py) uses a Magnus approximation for saturation pressure.
