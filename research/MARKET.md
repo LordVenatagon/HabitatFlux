@@ -51,6 +51,25 @@ JD figures are guide references. Listing prices, institutional orders and consum
 
 **Next decision:** Obtain concrete accounts of recurring summer problems from households with adult parrots and existing room cooling before optimizing a cooler. Reject a separate device if a passive change or existing equipment resolves the observed issue. Keep physical modeling as independent research.
 
+## Summer demand test · household parrots · 2026-12-24
+
+**Recommendation: pause the dedicated cooler for ordinary air-conditioned homes.** The search found concern about heat, but no representative evidence of a recurring failure of working room cooling for healthy adult parrots in mainland China. Bird ages and health, indoor exposures and purchase intent could not be verified in the household posts. This is a targeted search, not a prevalence estimate.
+
+| Situation | Evidence and limitation | Alternative to test first |
+| --- | --- | --- |
+| Working air conditioning | A [Chinese discussion](https://www.douyin.com/video/7671553962580304298) mixes uncertainty over AC use with reports of no AC. A [conure keeper](https://www.reddit.com/r/Conures/comments/1lj9k2g) reports normal play in a cooled room during a heat wave. Neither account measures welfare or rules out local hot spots. | Compare occupied positions with room readings and test shading or repositioning in an empty setup. |
+| Cooling switched off while away | [Veterinarian-reviewed guidance](https://www.anicom-sompo.co.jp/tori/2179.html) identifies abrupt loss of room cooling as a risk scenario. It gives no frequency or purchase data. | Compare sustained room control and automation. [Xiaomi](https://www.mi.com/mj-humiture?cfrom=search) advertises monitoring and compatible device control via a gateway. |
+| Power failure | A [cockatiel owner](https://www.reddit.com/r/cockatiel/comments/1c674wb) reported panting during a power failure. This failure would disable a mains-only local cooler too. | [RTU5026](https://bliiot.cn/product/4G%E6%97%A0%E7%BA%BF%E5%81%9C%E7%94%B5%E6%B8%A9%E5%BA%A6%E7%9B%91%E6%B5%8B%E5%81%9C%E7%94%B5%E6%8A%A5%E8%AD%A6%E5%99%A8RTU5026.html) already offers power and temperature alerts with battery backup and cellular communication. An alert needs a responder and provides no cooling. |
+| No room AC | Some participants in the Chinese discussion describe improvised cooling. Costs, indoor conditions and outcomes were not measured. | Treat as a separate segment. An indoor unit rejecting heat into the same room adds its electrical input to room heat. Check heat rejection, air exchange and actual use before designing it. |
+
+### Can energy savings justify CNY 199?
+
+Illustrative arithmetic only. At a hypothetical CNY 0.60/kWh, the purchase requires 331.7 kWh of net electricity savings. For 90 days per summer and 8 hours per day, that means an average reduction of 461 W over one summer, or 154 W over three. Use actual tariffs and matched whole-house electrical consumption, including the new device, at equivalent acceptable habitat conditions. The R01 thermal load is not avoided electrical input. If room cooling runs unchanged for people, adding a device alone creates no savings. Maintenance would raise the hurdle.
+
+### Evidence worth collecting before spending more
+
+Ask about the last hot day that required an intervention, including homes where nothing went wrong. Record species, age, room cooling state, occupancy, time away, actual spending, what failed and what worked. Request existing logs when available. Do not induce heat exposure or switch off cooling around animals. Only revisit local conditioning for a repeated, documented gap that simpler alternatives do not resolve. A [companion parrot expert survey](https://www.sciencedirect.com/science/article/pii/S0168159125000243) also identifies space, time outside the cage and retreat opportunities as important. Do not trade those away to make a small cooler viable.
+
 ## Investment recommendation
 
 **Hold full-system development.** Existing products already address local heat, portable warming, automated temperature and humidity management, and room-level control. [PETOLIVA](https://petoliva.com/products/petoliva-smart-bird-brooder) also advertises a detachable heating module. Modularity alone is weak differentiation. No like-for-like comparison establishes that a new device would outperform the alternatives for routine adult housing.
