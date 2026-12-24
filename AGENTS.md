@@ -2,6 +2,10 @@
 
 Start with [the research handoff](research/CONTEXT.md). The repository is self-contained. No prior chat is needed. Use English for the primary README and keep the Chinese counterpart aligned. Respond in the user's language.
 
+## Local environment check
+
+When asked to assess the local research environment or simulation tools, follow [the local assessment](research/LOCAL-ENVIRONMENT.md). Run it only on request. Report findings in chat without installing software or changing the checkout.
+
 ## Continuing the research
 
 - For an open-ended request to continue, start at the next experiment in the handoff. If it has already been implemented, inspect the latest results and address the remaining uncertainty.
