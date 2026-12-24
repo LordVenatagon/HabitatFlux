@@ -2,33 +2,51 @@
 
 English · [简体中文](README.zh-CN.md)
 
-How much heating, cooling and moisture control does a small ventilated enclosure need? HabitatFlux investigates low-cost microclimate control, starting with an avian enclosure. **Core** covers reusable physics and controls. **Avian** will capture application-specific constraints.
+HabitatFlux explores how to keep a small habitat ventilated while controlling temperature and humidity at a cost more people can afford. Our first application is an enclosure for birds.
 
-**Research stage · uncalibrated simulation.** The first model uses a dummy heat and moisture source. Its setpoints are engineering examples only. No prototype or live-animal use has been validated.
+## Why build HabitatFlux?
 
-## Why humidity matters
+Imagine trying to cool a bird enclosure on a hot, humid day. Bringing in fresh air also brings in heat and water vapor. Better insulation slows heat transfer through the walls, but it does little about the moisture entering through the vents. A thermostat can show the target temperature while humidity continues to rise.
 
-At the same outdoor temperature, changing humidity changes both the thermal load and the direction of water transfer. These [HF-R01 results](research/HF-R01/loads.csv) assume 26 °C and 55% RH inside, 3 m³/h of outdoor air and a total heat transfer coefficient (UA) of 0.8 W/K.
+That leaves a practical question for anyone designing an affordable enclosure. **Where should a limited budget go when insulation, ventilation, cooling and moisture control all affect the outcome?** We want to find out which conditions a simple design can handle, where it falls short, and what protection it needs when a component fails.
 
-| Outdoor air | Net heat to remove | Water balance |
+Our working targets are a manufacturing cost of **CNY 100 or less** and a retail price around **CNY 199**. Both are unverified. If a design cannot meet those targets with independent fault protection, we will revisit the operating range or the cost target.
+
+## How we plan to solve it
+
+1. **Calculate the loads.** Calculate heat transfer through the walls and the heat and moisture carried by fresh air. Account for internal heat and moisture sources. Compare how much each design change reduces the load under the same conditions.
+2. **Test predictions in an empty enclosure.** Use controlled heat and moisture sources, measure airflow, and record how temperature and humidity change over time. Fit model parameters on one run and test predictions on another.
+3. **Build and test the simplest viable system.** Use the measured loads to size heating, cooling, humidification and dehumidification. Coordinate fresh air and recirculation through sensor feedback. Test fault detection and independent protection separately from normal control.
+
+We plan to keep reusable models and controls in **HabitatFlux Core**. **Avian** will define the constraints and tests specific to bird enclosures, including the fresh-air requirement. That requirement is still open.
+
+## Where the project stands
+
+**We have a reproducible steady-state model. We have yet to calibrate it against measurements or validate a prototype.**
+
+The first calculation illustrates why we study temperature and moisture together. With outdoor air at 35 °C, the same enclosure went from needing added moisture to needing substantial water removal as outdoor humidity rose.
+
+| Outdoor relative humidity | Net cooling load | Water balance |
 | --- | ---: | ---: |
-| 35 °C, 30% RH | 17.21 W | Add 2.44 g/h |
-| 35 °C, 70% RH | 49.97 W | Remove 45.84 g/h |
+| 30% | 17.21 W | Add 2.44 g/h |
+| 70% | 49.97 W | Remove 45.84 g/h |
 
-In the humid case, moisture accounts for 31.08 W of the load. Electrical input depends on the equipment and operating conditions.
+In the humid case, moisture alone accounted for **31.08 W** of the 49.97 W load. This makes moisture management a priority for investigation. Equipment power consumption and cost remain unknown.
 
-## Reproduce the baseline
+[HF-R01](research/HF-R01/loads.csv) assumes 26 °C and 55% relative humidity indoors, 3 m³/h of fresh air and an enclosure thermal conductance of 0.8 W/K. These are engineering examples only. The planned outdoor study range is −20 to 60 °C. R01 sampled selected conditions from 10 to 40 °C. Neither range establishes safe conditions for birds or a rated operating range.
 
-Run from the repository root with Python 3.8+ and the standard library.
+### Next experiment · HF-T02
+
+How long does an empty enclosure stay warm after heating stops? We will start with a dry enclosure, measure the steady temperature rise and subsequent cooling curve at a known airflow, then predict a second run without refitting. This will tell us whether a simple model captures heat loss and storage well enough to compare insulation options.
+
+## Reproduce the first calculation
+
+From the repository root, run with Python 3.8+ and the standard library.
 
 ```sh
 python3 research/reproduce.py
 ```
 
-Expect four PASS lines covering 27 rows. The script runs in a temporary directory and compares the results with the [original archive](research/HF-R01/). Agreement checks reproducibility only.
+The script runs in a temporary directory and checks 27 rows across four archived CSV files. Four PASS lines confirm that the calculations reproduce.
 
-## Next experiment
-
-Estimate how insulation and ventilation affect steady temperature and cooling after power loss. Fit the model on one empty-box test and check it against a separate run. The planned outdoor study range is −20 to 60 °C. R01 samples only 10 to 40 °C.
-
-[Research handoff](research/CONTEXT.md) · [Codex instructions](AGENTS.md) · [Original assumptions and references](research/HF-R01/README.txt)
+[Research handoff](research/CONTEXT.md) · [Original assumptions and sources](research/HF-R01/README.txt) · [Codex instructions](AGENTS.md)
