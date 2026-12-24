@@ -73,6 +73,10 @@ The following is an engineering proposal derived from the evidence above. It is 
 | Is there a light disturbance? [5, 6] | Visible illuminance (lux), timing, uninterrupted darkness (h), interruptions and duration, spectral irradiance if relevant | At head height facing the source and in shelter. Record light leaks during fan, alarm and display cycles. |
 | What does this screen leave unresolved? | PM2.5/PM10 (µg/m³), ammonia (ppm), airborne fungi, fan noise spectrum and peaks, vibration | Candidate research questions only. Seek direct species and exposure evidence before choosing limits, sensors or interventions. |
 
+## Additional evidence · household housing trade-offs
+
+[Evaluation of welfare indicators for companion parrots: a Delphi consultation survey](https://www.sciencedirect.com/science/article/pii/S0168159125000243) reports that among 20 respondents rating welfare impact, 19 rated cage characteristics highly, 19 rated time outside the cage highly, 18 rated access to a retreat highly and 17 rated air quality highly. These are expert judgments, not measured effect sizes or consumer demand. Compare accessible space and freedom to move alongside thermal performance. Do not require prolonged confinement to make cooling effective. See the [household alternatives](MARKET.md).
+
 ## Next research decision
 
 1. Choose one species, life stage and context. A non-breeding adult budgerigar in routine indoor housing is a candidate because [2, 5] offer direct evidence. Keep nestlings, breeding boxes, transport and clinical care separate.
