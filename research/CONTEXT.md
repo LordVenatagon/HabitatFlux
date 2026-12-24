@@ -6,6 +6,12 @@ HF-T01 covers conservation laws and model assumptions. HF-T02 asks how heat move
 
 The longer path is moisture and airflow (T03–04), functional design, architecture, optimization and manufacturing (T05–08), then prototype and validation (T09–10). Heating, cooling, humidification, dehumidification, fresh air and recirculation interact. Sensing, feedback, fault detection and independent protection remain design goals. The working manufacturing cost target is ≤ CNY 100 at roughly CNY 199 retail. Neither figure is a verified estimate.
 
+## Avian evidence and engineering inputs
+
+Read [the habitat evidence screen](AVIAN-HABITAT.md) before selecting biological requirements. Identify species, life stage and use context. Keep R01 parameters labeled as hypothetical. The first screen provides candidate exposures only. The dry model can proceed independently.
+
+For the empty-box follow-up, compare two inlet layouts at matched measured fresh-air flow, heat input and ambient conditions. Record simultaneous local air speed and temperature at an exposed and a sheltered perch position. Compare local differences with the box mean and instrument uncertainty. Keep this spatial check separate from calibration of the lumped model.
+
 ## What R01 contains
 
 The six files in [HF-R01](HF-R01/) are the extracted contents of hf_round01 in HabitatFlux_HF_R01.zip. Original ZIP SHA-256 is `594eee9d08bfc79917766f2fe63dce10b1e3c3f16af69b86ef2bce5789dadf91`. [Source notes](HF-R01/README.txt) cite ASHRAE and Ferrotec. The [script](HF-R01/hf_l0.py) uses a Magnus approximation for saturation pressure.
