@@ -19,6 +19,12 @@ This is a category map of equipment affecting the environment around captive bir
 | Room automation and DIY | [Xiaomi Bluetooth monitor](https://www.mi.com/mj-humiture?cfrom=list) and [INKBIRD ITC-308](https://www.inkbird.com/products/temperature-controller-itc-308) | Xiaomi describes gateway-based air conditioner automation. INKBIRD switches external heating and cooling equipment. | Compare the incremental cost of adapting equipment a household owns. Neither controller alone supplies cooling. |
 | Adjacent enclosure cooling | [Zone Cooling ECS-26R chinchilla unit](https://www.zonecooling.cn/wp-content/uploads/2025/07/%E9%BE%99%E7%8C%AB%E7%A9%BA%E8%B0%83%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%EF%BC%88ECS-26R%EF%BC%89%E4%B8%AD%E6%96%87-20240229.pdf#page=3) | The manual describes separate internal and external air circuits for heat rejection. | Engineering reference only. Separated circuits do not establish fresh-air exchange or suitability for parrots. |
 
+## Investment recommendation
+
+**Hold full-system development.** Existing products already address local heat, portable warming, automated temperature and humidity management, and room-level control. [PETOLIVA](https://petoliva.com/products/petoliva-smart-bird-brooder) also advertises a detachable heating module. Modularity alone is weak differentiation. No like-for-like comparison establishes that a new device would outperform the alternatives for routine adult housing.
+
+Stop duplicate development if an available product or simple combination meets the same species-specific needs, protection requirements and acceptable total cost. Conversely, an undocumented feature is not evidence of unmet demand. Revisit an integrated build only after documenting a recurring unmet need, a material improvement over a simple baseline and a plausible costed design with protection included. This is a recommendation, not a change to the project scope.
+
 ## Where HabitatFlux might fit
 
 **Proposed first use:** routine indoor care of a healthy adult parrot, beginning with an empty test enclosure. Species, housing geometry, occupancy and exposure duration still need definition. The 36 L calculation example does not specify a living space. Brooding, transport and clinical care have different endpoints.
