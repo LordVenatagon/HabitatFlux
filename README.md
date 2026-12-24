@@ -20,6 +20,10 @@ Our [first review of parrot habitat research](research/AVIAN-HABITAT.md) connect
 
 No universal setpoints have been selected. A temperature recorded in a wild nest, an acute physiological limit and a long-term housing recommendation answer different questions.
 
+## Where would this fit?
+
+[Existing products](research/MARKET.md) already offer local heat, automated brooding and room climate control. Our working question is whether a household with an ordinary cage and room climate control would benefit from a sheltered microclimate at the perch. We recommend comparing those options before committing to a complete device. If existing equipment or a layout change meets the need at an acceptable cost, reuse it.
+
 ## How we plan to solve it
 
 1. **Calculate the loads.** Calculate heat transfer through the walls and the heat and moisture carried by fresh air. Account for internal heat and moisture sources. Compare how much each design change reduces the load under the same conditions.
