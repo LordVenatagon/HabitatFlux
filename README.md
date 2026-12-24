@@ -1,25 +1,34 @@
 # HabitatFlux · 栖候
 
-栖候研究如何在有限的成本和空间内，同时调节温度、湿度与通风。首个应用场景是鸟类栖息空间（Avian）。
+English · [简体中文](README.zh-CN.md)
 
-**当前阶段：物理建模与可行性研究。** 尚未完成样机验证，现有内容不能作为活体饲养或设备运行指南。
+How much heating, cooling and moisture control does a small ventilated enclosure need? HabitatFlux investigates low-cost microclimate control, starting with an avian enclosure. **Core** covers reusable physics and controls. **Avian** will capture application-specific constraints.
 
-## 第一个问题
+**Research stage · uncalibrated simulation.** The first model uses a dummy heat and moisture source. Its setpoints are engineering examples only. No prototype or live-animal use has been validated.
 
-引入新风时，维持箱内温度需要多少加热或制冷功率？如果功率预算有限，改善保温和调整换气量各能带来多大收益？
+## Why humidity matters
 
-计划先用空箱做一次可复现的验证：
+At the same outdoor temperature, changing humidity changes both the thermal load and the direction of water transfer. These [HF-R01 results](research/HF-R01/loads.csv) assume 26 °C and 55% RH inside, 3 m³/h of outdoor air and a total heat transfer coefficient (UA) of 0.8 W/K.
 
-1. 记录箱体尺寸、材料、环境温度、换气量和输入功率。
-2. 从能量守恒出发，分别估算箱壁传热和新风带来的热负荷，预测稳态温差与断电后的温度变化。
-3. 用实测温度曲线检验预测，公开输入条件、误差和模型适用范围，再决定是否需要更复杂的仿真。
+| Outdoor air | Net heat to remove | Water balance |
+| --- | ---: | ---: |
+| 35 °C, 30% RH | 17.21 W | Add 2.44 g/h |
+| 35 °C, 70% RH | 49.97 W | Remove 45.84 g/h |
 
-外部环境的研究范围为 **−20 °C 至 60 °C**，用于探索能力边界。该区间不代表鸟类适宜温度或设备已验证的工作范围。
+In the humid case, moisture accounts for 31.08 W of the load. Electrical input depends on the equipment and operating conditions.
 
-## 研究路线
+## Reproduce the baseline
 
-- **HF-T01 ～ T04**　建立守恒模型，依次研究热量、水分和空气输运。
-- **HF-T05 ～ T08**　比较加热、制冷、加湿、除湿、新风和内循环方案，评估成本与可制造性。
-- **HF-T09 ～ T10**　制作样机，验证闭环控制、异常检测与独立保护。
+Run from the repository root with Python 3.8+ and the standard library.
 
-计划将可复用的模型与控制方法归入 HabitatFlux Core，将鸟类场景的约束与验证记录保留在 Avian。安全保护优先于成本优化。
+```sh
+python3 research/reproduce.py
+```
+
+Expect four PASS lines covering 27 rows. The script runs in a temporary directory and compares the results with the [original archive](research/HF-R01/). Agreement checks reproducibility only.
+
+## Next experiment
+
+Estimate how insulation and ventilation affect steady temperature and cooling after power loss. Fit the model on one empty-box test and check it against a separate run. The planned outdoor study range is −20 to 60 °C. R01 samples only 10 to 40 °C.
+
+[Research handoff](research/CONTEXT.md) · [Codex instructions](AGENTS.md) · [Original assumptions and references](research/HF-R01/README.txt)
