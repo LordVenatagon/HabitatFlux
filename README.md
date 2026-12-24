@@ -12,6 +12,14 @@ That leaves a practical question for anyone designing an affordable enclosure. *
 
 Our working targets are a manufacturing cost of **CNY 100 or less** and a retail price around **CNY 199**. Both are unverified. If a design cannot meet those targets with independent fault protection, we will revisit the operating range or the cost target.
 
+## What does a bird actually experience?
+
+Two enclosures can have the same average temperature while one directs a jet of air at the only perch or interrupts darkness every time a fan starts. We start by asking which exposures matter for a particular species, life stage and use case.
+
+Our [first review of parrot habitat research](research/AVIAN-HABITAT.md) connects six primary studies and one review to candidate measurements. We look at temperature swings and extremes, humidity and water loss, local airflow, radiant heat, shelter, nighttime light and spectral exposure. Air hygiene and noise need further study. Some findings may change the layout or lighting without requiring another controller.
+
+No universal setpoints have been selected. A temperature recorded in a wild nest, an acute physiological limit and a long-term housing recommendation answer different questions.
+
 ## How we plan to solve it
 
 1. **Calculate the loads.** Calculate heat transfer through the walls and the heat and moisture carried by fresh air. Account for internal heat and moisture sources. Compare how much each design change reduces the load under the same conditions.
