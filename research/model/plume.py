@@ -22,12 +22,15 @@ def band(n, lo, hi):
 
 class Box:
     def __init__(self, n=10, low=False, flow=3/3600, depth=.2, nu=1e-4,
-                 mixing=1e-4, gravity=9.81, source=None, inertia=True):
+                 mixing=1e-4, gravity=9.81, source=None, inertia=True, vapor_diff=None):
         if n < 5 or depth <= 0 or min(flow,nu,mixing) < 0:
             raise ValueError("invalid grid or transport")
         self.shape = (2*n, n, max(3, round(depth*n/.3)))
         self.dx = np.array([.6,.3,depth])/self.shape
         self.mass = RHO*np.prod(self.dx)
+        if vapor_diff is not None and (not np.isfinite(vapor_diff) or vapor_diff<0):
+            raise ValueError("invalid vapor diffusivity")
+        self.vapor_diff = mixing if vapor_diff is None else vapor_diff
         self.extra_mix = None
         self.nu,self.mix,self.gravity = nu,mixing,gravity
         self.source,self.inertia = source,inertia
@@ -77,6 +80,8 @@ class Box:
     def forcing(self, change):
         """Optional internal stresses and resistance before projection."""
 
+    momentum_flux = staticmethod(flux)
+
     def momentum(self,dt):
         change = []
         for a,v in enumerate(self.vel):
@@ -89,7 +94,7 @@ class Box:
                 if not self.inertia:
                     adv = np.zeros_like(adv)
                 if a == b:
-                    f = flux(adv,z[:-1],z[1:],k)
+                    f = self.momentum_flux(adv,z[:-1],z[1:],k)
                     np.moveaxis(acc,b,0)[1:-1] -= np.diff(f,axis=0)/self.dx[b]
                 else:
                     # mid(u,a) is defined at the interior a-faces only.
@@ -98,7 +103,7 @@ class Box:
                     core[axis] = slice(1,-1)
                     zz = z[tuple(core)]
                     f = np.empty_like(adv)
-                    f[1:-1] = flux(adv[1:-1],zz[:-1],zz[1:],k)
+                    f[1:-1] = self.momentum_flux(adv[1:-1],zz[:-1],zz[1:],k)
                     f[0] = -2*k*zz[0]
                     f[-1] = (adv[-1]+2*k)*zz[-1]
                     np.moveaxis(acc,b,0)[tuple(core)] -= np.diff(f,axis=0)/self.dx[b]
@@ -122,7 +127,7 @@ class Box:
         def courant():
             extra = 0 if self.extra_mix is None else self.extra_mix.max()
             return dt*(sum(abs(v).max()/d for v,d in zip(self.vel,self.dx))
-                       +4*(max(self.nu,self.mix)+extra)*sum(self.dx**-2))
+                       +4*(max(self.nu,self.mix,self.vapor_diff)+extra)*sum(self.dx**-2))
         if dt<=0 or courant()>.85:
             raise ValueError("reduce timestep")
         self.momentum(dt)
@@ -137,6 +142,12 @@ class Box:
             if self.extra_mix is not None:
                 k = k + np.moveaxis(mid(self.extra_mix,a),a,0)[...,None]
             f[1:-1] = flux(v[1:-1],z[:-1],z[1:],k/self.dx[a])
+            if self.vapor_diff!=self.mix:
+                # Correct both dry-basis vapor and its transported enthalpy.
+                # A shared turbulent increment cancels out of this difference.
+                correction = (self.mix-self.vapor_diff)*np.diff(z[...,1],axis=0)/self.dx[a]
+                f[1:-1,...,1] += correction
+                f[1:-1,...,0] += correction*(H_FG_0+CP_V*mid(np.moveaxis(self.temp(),a,0),0))
             if a==0:
                 f[0] = v[0]*self.supply
                 f[-1] = v[-1]*z[-1]
