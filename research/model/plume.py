@@ -28,6 +28,7 @@ class Box:
         self.shape = (2*n, n, max(3, round(depth*n/.3)))
         self.dx = np.array([.6,.3,depth])/self.shape
         self.mass = RHO*np.prod(self.dx)
+        self.extra_mix = None
         self.nu,self.mix,self.gravity = nu,mixing,gravity
         self.source,self.inertia = source,inertia
         self.tb = 39.
@@ -73,6 +74,9 @@ class Box:
     def speed(self):
         return np.sqrt(sum(mid(v,a)**2 for a,v in enumerate(self.vel)))
 
+    def forcing(self, change):
+        """Optional internal stresses and resistance before projection."""
+
     def momentum(self,dt):
         change = []
         for a,v in enumerate(self.vel):
@@ -99,6 +103,7 @@ class Box:
                     f[-1] = (adv[-1]+2*k)*zz[-1]
                     np.moveaxis(acc,b,0)[tuple(core)] -= np.diff(f,axis=0)/self.dx[b]
             change.append(acc)
+        self.forcing(change)
         buoy = self.gravity*((self.temp()-25)/298.15+.608*(self.s[...,1]-self.supply[1]))
         change[1][:,1:-1] += mid(buoy,1)
         for a in range(3):
@@ -115,8 +120,9 @@ class Box:
 
     def step(self,dt,heat=.2,water=0.,outside=25.):
         def courant():
+            extra = 0 if self.extra_mix is None else self.extra_mix.max()
             return dt*(sum(abs(v).max()/d for v,d in zip(self.vel,self.dx))
-                       +4*max(self.nu,self.mix)*sum(self.dx**-2))
+                       +4*(max(self.nu,self.mix)+extra)*sum(self.dx**-2))
         if dt<=0 or courant()>.85:
             raise ValueError("reduce timestep")
         self.momentum(dt)
@@ -127,7 +133,10 @@ class Box:
             z = np.moveaxis(self.s,a,0)
             v = np.moveaxis(u,a,0)[...,None]
             f = np.zeros(v.shape[:-1]+(6,))
-            f[1:-1] = flux(v[1:-1],z[:-1],z[1:],self.mix/self.dx[a])
+            k = self.mix
+            if self.extra_mix is not None:
+                k = k + np.moveaxis(mid(self.extra_mix,a),a,0)[...,None]
+            f[1:-1] = flux(v[1:-1],z[:-1],z[1:],k/self.dx[a])
             if a==0:
                 f[0] = v[0]*self.supply
                 f[-1] = v[-1]*z[-1]
