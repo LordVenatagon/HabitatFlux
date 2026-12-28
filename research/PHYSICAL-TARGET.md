@@ -235,9 +235,9 @@ The eventual model/fixture work should test, in this order:
 
 Synthetic tests can reject balance errors, sign mistakes and bad numerical behavior. They cannot validate biological source terms. No live birds are needed to complete empty-fixture physical validation, and no synthetic input may be described as a measurement.
 
-## 7. Current research stop
+## 7. Theory baseline
 
-The initial one-zone calculation is a mathematical prototype, not a validated full bird-enclosure model. The [coupled experiment](model/README.md) shows a +2.98 K body temperature bias at 30 C using conductance fitted at 25 C. Direct whole-animal net sensible heat transfer remains unresolved and must remain a named input or range until supported. Do not substitute metabolic rate for bird-to-enclosure sensible heat or combine incompatible protocols into a daily curve.
+[Theory V1](THEORY.md) closes the initial mathematical scope and records applicability, inverse balances and reopening criteria. Parameter identification and independent validation follow. Keep net bird sensible heat as a separate input. Do not substitute metabolic rate.
 
 ## Sources
 

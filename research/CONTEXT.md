@@ -1,4 +1,8 @@
-# Research handoff · HF-T01 → HF-T02
+# Research handoff · Physical theory V1
+
+[Theory baseline](THEORY.md) closes the initial mathematical scope. The next phase is parameter identification and independent validation. Earlier next-step notes below are historical hypotheses. Do not start geometry or device design from this handoff. Only reopen a specific assumption if it blocks a decision or fails a controlled comparison.
+
+## Research record
 
 ## Finite vapor relaxation
 
@@ -82,7 +86,7 @@ Run python research/model/check_bird.py alongside validate_model.py and run_refe
 
 ## Later extension · spatial enclosure and empty-fixture validation
 
-The lumped transient equations below remain a limiting-case reference. Spatial airflow, material-specific wall states and empty-fixture measurements have not yet been added.
+The lumped transient equations below remain a limiting-case reference. Spatial flow and lumped walls have since been modeled. Empty-fixture measurements remain unavailable.
 
 Implement a small Python model with constant outdoor temperature and measured or explicitly assumed inputs. Isolate sensible heat first. Disable vapor injection and moisture conditioning for this comparison.
 
