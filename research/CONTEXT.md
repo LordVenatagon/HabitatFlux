@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## External natural convection comparison
+
+[Measured cavity profiles](model/CAVITY.md). Run python3 research/model/cavity.py | python3 research/model/score_cavity.py. All six runs overpredict peak speed. Hold quantitative layout decisions. Check end walls and momentum transport independently before transferring to ventilation.
+
 ## Sensitivity of the layout decision
 
 [Resistance and transport comparison](model/RESISTANCE.md). Run python3 research/model/resistance.py and python3 research/model/tracer_check.py. The split advantage at two probes reverses under lower base diffusion. Whole-volume and probe rankings differ. Prioritize held-out washout measurements over a design choice.
