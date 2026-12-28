@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Two-zone experiment (synthetic)
+
+Run python3 research/model/check_network.py. [Network assumptions and results](model/NETWORK.md). Increasing effective interzone opening from 10 to 40 cm² reduced simulated temperature contrast from 1.06 to 0.795 K. Next measure room and interzone exchange separately with empty fixtures and test a held-out opening. No validated local fields.
+
 ## Where work stands
 
 HF-T01 established conservation assumptions. The first time-dependent numerical model is now in research/model. R01 remains the reference steady-state calculation set. No enclosure transient measurements are available.
