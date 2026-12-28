@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Spatial screening
+
+[Matched-flow comparison](model/SPATIAL.md). Run python3 research/model/check_spatial.py. Lowering the inlet shifted local mean age in opposite directions at two probes across 27 synthetic cases. Test tracer decay at both positions before choosing geometry. Linear resistance omits jet momentum.
+
 ## Two-zone experiment (synthetic)
 
 Run python3 research/model/check_network.py. [Network assumptions and results](model/NETWORK.md). Increasing effective interzone opening from 10 to 40 cm² reduced simulated temperature contrast from 1.06 to 0.795 K. Next measure room and interzone exchange separately with empty fixtures and test a held-out opening. No validated local fields.
