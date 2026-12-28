@@ -5,6 +5,8 @@ from resistance import Screen
 
 
 class Cavity(Box):
+    cold,hot = 15.1,34.7
+
     def forcing(self,change):
         if self.cs:
             Screen.forcing(self,change)
@@ -48,10 +50,10 @@ class Cavity(Box):
                 interior += np.moveaxis(mid(self.extra_mix,a),a,0)/self.dx[a]
             f[1:-1] = flux(v[1:-1],z[:-1],z[1:],interior)
             if a==0:
-                f[0] = 2*k*(15.1-z[0])
-                f[-1] = 2*k*(z[-1]-34.7)
+                f[0] = 2*k*(self.cold-z[0])
+                f[-1] = 2*k*(z[-1]-self.hot)
             if a==1 and getattr(self,"conducting",False):
-                end = (15.1+19.6*(np.arange(self.shape[0])+.5)/self.shape[0])[:,None]
+                end = (self.cold+(self.hot-self.cold)*(np.arange(self.shape[0])+.5)/self.shape[0])[:,None]
                 f[0] = 2*k*(end-z[0])
                 f[-1] = 2*k*(z[-1]-end)
             np.moveaxis(change,a,0)[:] -= np.diff(f,axis=0)/self.dx[a]

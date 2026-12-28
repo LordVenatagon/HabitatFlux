@@ -1,4 +1,6 @@
-# Research handoff · Parameter identification
+# Research handoff · Cross-temperature comparison
+
+[Transfer test](model/TRANSFER.md) used the second temperature difference for velocity only. Frozen coefficients improved the middle traverse. Upper cold-wall downflow remains too weak and displaced inward at the original temperature difference. No global default change. The second traverse has now been used.
 
 [First calibration](model/IDENTIFY.md) improves temperature and velocity MAE at two held-out heights, but worsens the upper peak. Retain the candidate only for comparison. Heights .30 and .70 have now been evaluated. The same experiment cannot establish transfer to another flow regime.
 
