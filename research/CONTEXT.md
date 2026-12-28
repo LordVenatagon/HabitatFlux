@@ -1,4 +1,8 @@
-# Research handoff · Finite rectangular domains
+# Research handoff · Coupled rectangular baseline
+
+[Unified calculation and evidence boundaries](model/COUPLED.md). Use Region for prescribed renewal and effective mixing. Numerical verification supports comparative physical-principle studies under those assumptions. Empirical joint error remains unknown. No apparatus drawings or product commitments.
+
+## Domain record
 
 [Domain and reduction rules](model/DOMAIN.md) govern further comparisons. Use cubes and rectangular volumes as the primary geometry. Retain the tall cavity as a diagnostic. Escalate local wall detail only when its uncertainty changes transport, phase or decision outputs.
 
