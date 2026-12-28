@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Dimensionless verification and moist stability
+
+[Derivation and numerical checks](model/SIMILARITY.md). Equal thermal and vapor diffusivity can suppress growing modes despite a positive total restoring gradient. Independent vapor diffusivity is optional. Keep the analytical mode limits separate from measured performance. Next check finite-domain growth and saturation sensitivity.
+
 ## Held-out cavity traverses
 
 [Wall study](model/WALL.md). Mid-height velocity improvement fails to preserve the upper peak. Keep production assumptions unchanged and test end-region circulation on another thermal condition. Reproduction commands and all scores are in the study.
