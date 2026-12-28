@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Held-out cavity traverses
+
+[Wall study](model/WALL.md). Mid-height velocity improvement fails to preserve the upper peak. Keep production assumptions unchanged and test end-region circulation on another thermal condition. Reproduction commands and all scores are in the study.
+
 ## External natural convection comparison
 
 [Measured cavity profiles](model/CAVITY.md). Run python3 research/model/cavity.py | python3 research/model/score_cavity.py. All six runs overpredict peak speed. Hold quantitative layout decisions. Check end walls and momentum transport independently before transferring to ventilation.

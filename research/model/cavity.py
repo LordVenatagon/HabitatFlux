@@ -50,6 +50,10 @@ class Cavity(Box):
             if a==0:
                 f[0] = 2*k*(15.1-z[0])
                 f[-1] = 2*k*(z[-1]-34.7)
+            if a==1 and getattr(self,"conducting",False):
+                end = (15.1+19.6*(np.arange(self.shape[0])+.5)/self.shape[0])[:,None]
+                f[0] = 2*k*(end-z[0])
+                f[-1] = 2*k*(z[-1]-end)
             np.moveaxis(change,a,0)[:] -= np.diff(f,axis=0)/self.dx[a]
         self.t += dt*change
 
