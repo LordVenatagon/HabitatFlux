@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Conserved warm phase dynamics
+
+[Phase transition and spectral checks](model/PHASE.md). Total water and enthalpy remain continuous through equilibrium condensation and evaporation. Temperature sensitivity has distinct one-sided limits. The six forced integrations and local spectral tests are independent of the unresolved external velocity benchmark.
+
 ## Finite modes and phase limits
 
 [Analytical onset, nonlinear integrations and saturated tangent](model/FINITE.md). Free-slip finite layers admit both types of instability. Retained liquid changes the density derivative. The next unresolved question is continuity of conserved enthalpy and total water across saturation.
