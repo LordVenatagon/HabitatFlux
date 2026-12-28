@@ -38,3 +38,5 @@
 ## 复现
 
 在 research/model 下运行 python coupled_cases.py、python wall_cases.py、python robin_check.py、python robin_check.py --legacy 和 python -m unittest check_coupled。计算脚本向标准输出写 CSV。仓库根目录的 python research/reproduce.py 独立检查旧版 R01。
+
+后续推导见[换气与热湿调节的稳态可行域](REGULATION.md)。
