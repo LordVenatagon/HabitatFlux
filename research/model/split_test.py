@@ -26,8 +26,8 @@ def run(job):
 
 if __name__ == '__main__':
     with ProcessPoolExecutor(4) as pool:
-        jobs = [(n,share,k) for n,k in [(10,1e-4),(15,1e-4),(20,1e-4),
+        jobs = [(n,share,k) for n,k in [(10,1e-4),(15,1e-4),(20,1e-4),(30,1e-4),
                                         (10,5e-5),(10,2e-4)]
-                for share in (0,.5,1) if k!=1e-4 or share==.5]
+                for share in (0,.5,1) if n==30 or k!=1e-4 or share==.5]
         for result in pool.map(run,jobs):
             print(result,flush=True)
