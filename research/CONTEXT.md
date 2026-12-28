@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Finite modes and phase limits
+
+[Analytical onset, nonlinear integrations and saturated tangent](model/FINITE.md). Free-slip finite layers admit both types of instability. Retained liquid changes the density derivative. The next unresolved question is continuity of conserved enthalpy and total water across saturation.
+
 ## Dimensionless verification and moist stability
 
 [Derivation and numerical checks](model/SIMILARITY.md). Equal thermal and vapor diffusivity can suppress growing modes despite a positive total restoring gradient. Independent vapor diffusivity is optional. Keep the analytical mode limits separate from measured performance. Next check finite-domain growth and saturation sensitivity.
