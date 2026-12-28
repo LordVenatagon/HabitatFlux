@@ -1,4 +1,6 @@
-# Research handoff · Physical theory V1
+# Research handoff · Parameter identification
+
+[First calibration](model/IDENTIFY.md) improves temperature and velocity MAE at two held-out heights, but worsens the upper peak. Retain the candidate only for comparison. Heights .30 and .70 have now been evaluated. The same experiment cannot establish transfer to another flow regime.
 
 [Theory baseline](THEORY.md) closes the initial mathematical scope. The next phase is parameter identification and independent validation. Earlier next-step notes below are historical hypotheses. Do not start geometry or device design from this handoff. Only reopen a specific assumption if it blocks a decision or fails a controlled comparison.
 
