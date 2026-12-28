@@ -1,4 +1,8 @@
-# Research handoff · Cross-temperature comparison
+# Research handoff · Finite rectangular domains
+
+[Domain and reduction rules](model/DOMAIN.md) govern further comparisons. Use cubes and rectangular volumes as the primary geometry. Retain the tall cavity as a diagnostic. Escalate local wall detail only when its uncertainty changes transport, phase or decision outputs.
+
+## Earlier cross-temperature results
 
 [Transfer test](model/TRANSFER.md) used the second temperature difference for velocity only. Frozen coefficients improved the middle traverse. Upper cold-wall downflow remains too weak and displaced inward at the original temperature difference. No global default change. The second traverse has now been used.
 
