@@ -2,19 +2,21 @@
 
 ## Where work stands
 
-HF-T01 covers conservation laws and model assumptions. HF-T02 asks how heat moves through walls and ventilation. Round 01 provides steady-state calculations for review. No measured enclosure parameters or transient data are included.
+HF-T01 established conservation assumptions. The first time-dependent numerical model is now in research/model. R01 remains the reference steady-state calculation set. No enclosure transient measurements are available.
 
 The longer path is moisture and airflow (T03–04), functional design, architecture, optimization and manufacturing (T05–08), then prototype and validation (T09–10). Heating, cooling, humidification, dehumidification, fresh air and recirculation interact. Sensing, feedback, fault detection and independent protection remain design goals. The working manufacturing cost target is ≤ CNY 100 at roughly CNY 199 retail. Neither figure is a verified estimate.
 
 ## Avian evidence and engineering inputs
 
-Read [the habitat evidence screen](AVIAN-HABITAT.md) before selecting biological requirements. Identify species, life stage and use context. Keep R01 parameters labeled as hypothetical. The first screen provides candidate exposures only. The dry model can proceed independently.
+Read [the habitat evidence screen](AVIAN-HABITAT.md) before selecting biological requirements. Identify species, life stage and use context. Keep R01 parameters labeled as hypothetical. The evidence screen provides candidate biological endpoints. The initial numerical model is implemented; spatial airflow remains unresolved.
 
-For the empty-box follow-up, compare two inlet layouts at matched measured fresh-air flow, heat input and ambient conditions. Record simultaneous local air speed and temperature at an exposed and a sheltered perch position. Compare local differences with the box mean and instrument uncertainty. Keep this spatial check separate from calibration of the lumped model.
+If a later phase opens empty-box work, compare two inlet layouts at matched measured fresh-air flow, heat input and ambient conditions. Record simultaneous local air speed and temperature at exposed and sheltered positions. Compare local differences with the box mean and instrument uncertainty. Keep this spatial check separate from calibration of a lumped model.
 
-## Product decision
+## Physical model
 
-Read the [market comparison](MARKET.md) before proposing a build. Evaluate existing products, room control and passive layout changes against the same use case. Recommend reuse or stopping when those options meet the need. Keep exploratory physics independent of a commercial go-ahead.
+The sole active research goal is a predictive physical model for coupled heat, water vapor and airflow around a bird and its enclosure. The model must conserve mass and energy, expose bird-source terms with evidence and uncertainty, and predict time-dependent local physical states. Keep biological preference and product demand out of the model objective.
+
+The initial numerical model is in research/model. It couples a fixed-pressure, fixed-volume, well-mixed zone energy balance to dry-air inventory and water-vapor balance, with bird dry-heat and EWL as separate inputs. Analytical balance checks and an RK4 time-step convergence check pass. Its reference run uses direct budgerigar EWL data at the study condition and labels enclosure inputs as hypothetical. An optional lumped body is now coupled to this zone.
 
 ## What R01 contains
 
@@ -27,7 +29,20 @@ The six files in [HF-R01](HF-R01/) are the extracted contents of hf_round01 in H
 
 The −20 to 60 °C outdoor range is a research envelope. Before extending R01 below freezing, define the humidity reference over ice or liquid water and account for frost. The outdoor humidity matrix is still open.
 
-## Next experiment · dry empty-box transient
+## Knowledge base and current model
+
+The next phase can begin from established conservation laws and bounded empirical source data. Do not treat missing inputs as zero or transfer a value between species without evidence.
+
+- **Established theory:** dry-air mass, water-vapor mass and energy balances; humidity ratio as vapor mass per dry-air mass; inter-zone exchange cancels in a closed aggregate balance; RH derives from temperature, pressure and vapor amount; energy and vapor carried across interfaces must use one enthalpy reference and phase-change energy is counted once.
+- **Direct but bounded parrot measurements:** budgerigar, red-rumped parakeet, eastern rosella and red-capped parrot studies report whole-animal EWL under specified temperature/RH and resting/night protocols. Budgerigar studies also report gas exchange, ventilation and body temperature. Keep each response attached to species, sample, hydration, activity, temperature, RH and duration.
+- **Derived rather than measured:** gas-exchange metabolic heat, thermal conductance, some TEWL estimates, and lovebird flight heat partitions are calculations with stated assumptions. None directly supplies routine bird-to-enclosure net sensible heat.
+- **Unknown for the physical model:** net bird sensible heat flux under target states, complete paired heat/EWL response surfaces, individual and group covariance, species transfer outside tested ranges, actual cage exchange and velocity fields, and enclosure heat capacity/conductance/sorption. Keep as unknowns or bounded sensitivity inputs.
+
+Run python research/model/check_bird.py alongside validate_model.py and run_reference_case.py. Fixed conductance fitted at 25 C overpredicts body temperature by 2.98 K at 30 C even with condition-specific oxygen and EWL. Next test independent evidence for variable conductance before extrapolating. Direct dry flux and body capacity remain unverified.
+
+## Later extension · spatial enclosure and empty-fixture validation
+
+The lumped transient equations below remain a limiting-case reference. Spatial airflow, material-specific wall states and empty-fixture measurements have not yet been added.
 
 Implement a small Python model with constant outdoor temperature and measured or explicitly assumed inputs. Isolate sensible heat first. Disable vapor injection and moisture conditioning for this comparison.
 
