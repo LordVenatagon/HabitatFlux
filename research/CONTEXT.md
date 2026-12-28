@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Transient 3-D screening
+
+[Momentum, buoyancy and wet-wall test](model/PLUME.md). Run python3 research/model/compare_plume.py and python3 research/model/split_test.py. Split supply lowered the worse of two 60 s tracer residuals but missed a high-residual region. Check corners and actual branch flows in a held-out empty fixture. Synthetic screening only.
+
 ## Spatial screening
 
 [Matched-flow comparison](model/SPATIAL.md). Run python3 research/model/check_spatial.py. Lowering the inlet shifted local mean age in opposite directions at two probes across 27 synthetic cases. Test tracer decay at both positions before choosing geometry. Linear resistance omits jet momentum.
