@@ -80,7 +80,9 @@ class Warm:
         return sum((a-back(a,i))/self.d for i,a in enumerate(u))
 
     def rhs(self,e,q,u):
-        state = equilibrium(e,q)
+        return self.transport(e,q,u,equilibrium(e,q))
+
+    def transport(self,e,q,u,state):
         rho = state[-1]
         de,dq = np.zeros_like(e),np.zeros_like(q)
         du = np.zeros_like(u)

@@ -1,5 +1,9 @@
 # Research handoff · HF-T01 → HF-T02
 
+## Finite vapor relaxation
+
+[Rate sensitivity and stability](model/RELAXATION.md). The two specified warm saturated modes retain their growth or decay signs for every positive relaxation time. Transient temperatures and velocities still depend on that time. No relaxation times were measured. Ice is included only in the parcel calculation.
+
 ## Conserved warm phase dynamics
 
 [Phase transition and spectral checks](model/PHASE.md). Total water and enthalpy remain continuous through equilibrium condensation and evaporation. Temperature sensitivity has distinct one-sided limits. The six forced integrations and local spectral tests are independent of the unresolved external velocity benchmark.
